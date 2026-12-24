@@ -1,7 +1,11 @@
 # Folders
 .vscode/
-assets/
+assets/*
+!assets/fonts/
+!assets/site.css
 tools/
 
 # Files
 *.php
+!build/**/*.php
+assets/fonts/*.ttf

@@ -1,0 +1,93 @@
+<!-- {"title": "Beta Reading", "desc": "Beta reading services for fiction and non-fiction, offering thoughtful, detailed feedback to strengthen your manuscript before publication.", "date": "2026-04-03", "modified": "2026-04-24"} -->
+<section>
+<p>I offer beta reading for fiction and non-fiction, providing honest, constructive, and detailed feedback to help you shape your manuscript.</p>
+<section>
+<h2>What’s Included</h2>
+<ul>
+<li><strong>Reader’s Report</strong>: a comprehensive written overview of your manuscript’s strengths, pacing, and areas for improvement</li>
+<li><strong>Inline Annotations</strong>: comments and notes throughout the text marking moments that worked, moments that didn’t, and questions that came up.</li>
+<li><strong>Character & Voice Feedback</strong>: honest impressions of how your characters and narrative voice land on the page.</li>
+<li><strong>Pacing & Structure Notes</strong>: observations on where the manuscript engages, drags, or loses momentum.</li>
+</ul>
+</section>
+<section>
+<h2>What I Work With</h2>
+<p>I adore working with:</p>
+<ul>
+<li>Literary fiction, speculative fiction, and experimental narratives</li>
+<li>Personal essays, memoirs, and creative non-fiction</li>
+<li>Zines, chapbooks, and independent publications</li>
+</ul>
+</section>
+<section>
+<h2>My Process</h2>
+<p>Every project begins with you and what’ll serve you best. I provide:</p>
+<ul>
+<li>A brief exchange so I understand your goals and any specific areas of focus</li>
+<li>Feedback framed around your vision, not my preferences</li>
+<li>A detailed reader’s report alongside your annotated manuscript</li>
+<li>A follow-up round of questions if anything in my feedback needs clarifying</li>
+</ul>
+</section>
+<section>
+<h2>Pricing</h2>
+<p>Rates are based on word count:</p>
+<ul>
+<li><strong>Beta Reading</strong>: $0.01 per word</li>
+<li><strong>Beta Reading + Reader’s Report</strong>: $0.015 per word</li>
+</ul>
+<p>I also offer sliding scale rates. Let’s discuss what works for you!</p>
+</section>
+<section>
+<h2>Get Your Work Beta Read</h2>
+<p><strong>Ready for a fresh pair of eyes?</strong> Fill out the form below!</p>
+<form action="/assets/scripts/submissions.php" method="POST">
+<label for="beta-name">Write how you’d like me to refer to you:*</label>
+<br>
+<input type="text" id="beta-name" name="name" required autocomplete="given-name">
+<br>
+<label for="beta-email">Type your email in here:*</label>
+<br>
+<input type="email" id="beta-email" name="email" required autocomplete="email">
+<br>
+<label for="beta-work-type">Type of work:*</label>
+<br>
+<select id="beta-work-type" name="work_type" required>
+<option value="">-- Select type --</option>
+<option value="Fiction">Fiction</option>
+<option value="Non-Fiction">Non-Fiction</option>
+</select>
+<br>
+<label for="beta-service">Beta reading service:*</label>
+<br>
+<select id="beta-service" name="beta_service" required>
+<option value="">-- Select service --</option>
+<option value="Beta Reading">Beta Reading</option>
+<option value="Beta Reading + Report">Beta Reading + Reader’s Report</option>
+</select>
+<br>
+<label for="beta-word-count">Approximate word count:*</label>
+<br>
+<input type="number" id="beta-word-count" name="word_count" min="1" required>
+<br>
+<label for="beta-timeline">Desired timeline:*</label>
+<br>
+<input type="text" id="beta-timeline" name="timeline" required placeholder="e.g., 2 weeks, 1 month">
+<br>
+<label for="beta-description">Tell me about your project:*</label>
+<br>
+<textarea id="beta-description" name="project_description" required></textarea>
+<br>
+<label for="beta-budget">What’s your budget? (optional)</label>
+<br>
+<input type="text" id="beta-budget" name="budget" placeholder="e.g., $100, flexible, unsure">
+<br>
+<label for="beta-captcha">Type in this page’s name:*</label>
+<br>
+<input type="text" id="beta-captcha" name="captcha" required>
+<br>
+<input type="hidden" name="form_type" value="beta-reading">
+<button type="submit">Submit Your Inquiry!</button>
+</form>
+</section>
+</section>

@@ -1,0 +1,9 @@
+# Old art addresses on zacharykai.net, for its .htaccess once the new site is live
+RedirectMatch 301 ^/art/?$ https://lunaseeker.com/gallery/
+RedirectMatch 301 ^/art/collages(\.html)?/?$ https://lunaseeker.com/gallery/collage
+RedirectMatch 301 ^/art/digital-art(\.html)?/?$ https://lunaseeker.com/gallery/characters
+RedirectMatch 301 ^/art/traditional(\.html)?/?$ https://lunaseeker.com/gallery/abstract
+RedirectMatch 301 ^/art/vector(\.html)?/?$ https://lunaseeker.com/gallery/characters
+RedirectMatch 301 ^/art/gods-eyes(\.html)?/?$ https://lunaseeker.com/gallery/fiber
+RedirectMatch 301 ^/art/cosplay(\.html)?/?$ https://lunaseeker.com/gallery/cosplay
+RedirectMatch 301 ^/photos(/.*)?$ https://lunaseeker.com/gallery/photography

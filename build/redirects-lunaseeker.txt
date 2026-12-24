@@ -1,0 +1,5 @@
+# Old addresses on lunaseeker.com, for its .htaccess
+RedirectMatch 301 ^/offerings\.html$ https://lunaseeker.com/offerings/
+RedirectMatch 301 ^/offerings/beta-reading/?$ https://lunaseeker.com/offerings/beta
+RedirectMatch 301 ^/offerings/blog-newsletter-setup/?$ https://lunaseeker.com/offerings/blogsetup
+RedirectMatch 301 ^/offerings/sensitivity-reading/?$ https://lunaseeker.com/offerings/sensitivity

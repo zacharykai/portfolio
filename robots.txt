@@ -1,27 +1,42 @@
-Sitemap: https://lunaseeker.com/sitemap.xml
+# Welcome, search engines and AI search
 
 User-agent: *
 Allow: /
-
-# -- Disallows
-
-# - Folders
-
-Disallow: /assets/
-
-# - Files
-
-Disallow: /.gitignore
-Disallow: /400.html
-Disallow: /401.html
-Disallow: /403.html
-Disallow: /404.html
-Disallow: /500.html
-Disallow: /502.html
-Disallow: /503.html
+Disallow: /build/
+Disallow: /assets/scripts/
 Disallow: /humans.txt
+Disallow: /400
+Disallow: /401
+Disallow: /403
+Disallow: /404
+Disallow: /500
+Disallow: /502
+Disallow: /503
 Disallow: /successful
 
-# -- Exceptions
+# AI training crawlers: please skip the art
 
-Allow: /assets/rss.xml
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: cohere-training-data-crawler
+Disallow: /gallery/
+Disallow: /assets/imgs/
+Disallow: /build/
+Disallow: /assets/scripts/
+Disallow: /humans.txt
+Disallow: /400
+Disallow: /401
+Disallow: /403
+Disallow: /404
+Disallow: /500
+Disallow: /502
+Disallow: /503
+Disallow: /successful
+
+Sitemap: https://lunaseeker.com/sitemap.xml
