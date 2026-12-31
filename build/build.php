@@ -96,7 +96,7 @@ function page($path, $o) {
 </body>
 </html>
 ';
-    $file = ROOT . (str_ends_with($path, '/') ? $path . 'index.html' : $path . '.html');
+    $file = $o['file'] ?? ROOT . (str_ends_with($path, '/') ? $path . 'index.html' : $path . '.html');
     if (!is_dir(dirname($file))) mkdir(dirname($file), 0755, true);
     file_put_contents($file, $html);
     if ($index) $urls[$path] = ['title' => $title, 'modified' => ($o['modified'] ?? '') ?: ($o['date'] ?? ''), 'section' => $o['section'] ?? 'Pages'];
@@ -293,8 +293,21 @@ foreach ($files as $rel) {
     'body' => '<section class="hero plain sun">' . ($error ? '' : crumbs($t2)) . '<h1>' . $m['title'] . '</h1>' . ($error || !$m['date'] ? '' : '<p class="dates">By <a href="/artist/">Zachary Kai</a>. Published ' . day($m['date']) . '.' . ($m['modified'] > $m['date'] ? ' Updated ' . day($m['modified']) . '.' : '') . '</p>') . '</section><section class="band paper wave"><div class="prose">' . $body . '</div></section>' . $after]);
 }
 
+// Tools: keep each script's own code, and wrap its page in the site's header and footer
+foreach (glob(ROOT . '/tools/*.php') as $file) {
+    $t = file_get_contents($file); $s = basename($file, '.php');
+    if (!str_contains($t, '<!-- tool -->')) continue;
+    [$code, $head] = explode('<!DOCTYPE', $t, 2);
+    $body = explode('<!-- /tool -->', explode('<!-- tool -->', $head, 2)[1], 2)[0];
+    $get = fn($re) => preg_match($re, $head, $m) ? html_entity_decode($m[1], ENT_QUOTES, 'UTF-8') : '';
+    $name = str_replace(' | Lunaseeker Press', '', $get('/<title>(.*?)<\/title>/')); $date = $get('/name="date" content="(.*?)"/');
+    $trail = ['/tools/' => 'Tools', e($name)];
+    page("/tools/$s", ['title' => $name, 'desc' => $get('/name="description" content="(.*?)"/'), 'date' => $date, 'modified' => $get('/name="last-modified" content="(.*?)"/'), 'section' => 'Tools', 'file' => $file, 'data' => [crumbdata($trail, "/tools/$s")],
+    'body' => '<section class="hero plain sun">' . crumbs($trail) . '<h1>' . e($name) . '</h1><p class="dates">By <a href="/artist/">Zachary Kai</a>.' . ($date ? ' Published ' . day($date) . '.' : '') . '</p></section><section class="band paper wave"><div class="prose tool"><!-- tool -->' . $body . '<!-- /tool --></div></section>']);
+    file_put_contents($file, $code . file_get_contents($file));
+}
+
 // Sitemaps
-foreach (['4x4sudoku' => '4x4 Sudoku Maker', '6x6sudoku' => '6x6 Sudoku Maker', '9x9sudoku' => '9x9 Sudoku Maker', 'circlemaze' => 'Circular Maze Maker', 'crossword' => 'Crossword Maker', 'cryptogram' => 'Cryptogram Maker', 'miniwordsearch' => 'Mini Word Search Maker', 'numbersearch' => 'Number Search Maker', 'repeatfinder' => 'Repeats Finder', 'squaremaze' => 'Square Maze Maker', 'wordsearch' => 'Word Search Maker'] as $s => $t) $urls["/tools/$s"] = ['title' => $t, 'modified' => '', 'section' => 'Tools'];
 $sections = []; foreach ($urls as $u => $v) $sections[$v['section']][$u] = $v; ksort($sections);
 $h = ''; foreach ($sections as $s => $l) { $h .= '<h2 id="' . strtolower($s) . '">' . $s . '</h2><ul>'; foreach ($l as $u => $v) $h .= '<li><a href="' . $u . '">' . e($v['title']) . '</a></li>'; $h .= '</ul>'; }
 page('/sitemap', ['title' => 'Sitemap', 'desc' => 'Every page on lunaseeker.com.', 'body' => '<section class="hero plain sun">' . crumbs(['Sitemap']) . '<h1>Sitemap</h1><p class="lead">Every page, in one place.</p></section><section class="band paper wave"><div class="prose">' . $h . '</div></section>']);

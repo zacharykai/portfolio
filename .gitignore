@@ -3,9 +3,19 @@
 assets/*
 !assets/fonts/
 !assets/site.css
+!assets/files/
+assets/files/*
+!assets/files/scripts/
+assets/files/scripts/vendor/
+assets/files/scripts/composer.lock
 tools/
 
 # Files
 *.php
 !build/**/*.php
+!assets/files/scripts/*.php
 assets/fonts/*.ttf
+deploy-manifest.txt
+
+# Secrets
+.env

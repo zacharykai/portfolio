@@ -136,6 +136,8 @@ figcaption { font-size: 1rem; padding-top: .35rem; }
 .prose a { color: var(--link); }
 .prose img { margin-bottom: 1.2rem; }
 .dates { font-size: 1rem; }
+.prose details { margin-bottom: 1.6rem; }
+.prose section > h2, .prose section > h3 { margin-top: 1.4em; }
 
 /* Forms */
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.6rem; max-width: 56rem; }
@@ -170,3 +172,13 @@ footer li a { display: inline-block; padding: .3rem 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .top, footer, form { display: none; } body, .band, .hero { background: #fff; color: #000; } .band::before { display: none; } }
+
+/* Tools */
+.tool form { grid-template-columns: 1fr; gap: .6rem; margin: 1.4rem 0; }
+.tool form br { display: none; }
+.tool button, .tool [type=submit] { width: auto; justify-self: start; border: 0; background: var(--button); color: var(--on-button); padding: .75rem 1.4rem; font-weight: 700; cursor: pointer; margin-top: .6rem; }
+.tool [type=checkbox], .tool [type=radio] { width: 1.4rem; min-height: 1.4rem; }
+.tool .error, .tool .error-message, .tool .warning-box { font-weight: 700; border-left: 6px solid var(--magenta); padding-left: 1rem; }
+.tool .phrase-highlight { background: #ffe45c; color: #24101c; }
+.tool .proximity-highlight { background: #bfe8b0; color: #24101c; }
+.word-list { columns: 3 8rem; }
