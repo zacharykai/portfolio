@@ -182,3 +182,11 @@ footer li a { display: inline-block; padding: .3rem 0; }
 .tool .phrase-highlight { background: #ffe45c; color: #24101c; }
 .tool .proximity-highlight { background: #bfe8b0; color: #24101c; }
 .word-list { columns: 3 8rem; }
+
+/* Redesign history */
+.screens { display: grid; grid-template-columns: 3.6fr 1fr; gap: 1.4rem; align-items: start; margin: 1.4rem 0; }
+.screens figure { margin: 0; }
+.screens img { border: 3px solid var(--line); margin: 0; }
+.swatches { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .8rem 1.6rem; }
+.swatches li { display: flex; align-items: center; gap: .5rem; margin: 0; }
+.swatches span { width: 2.6rem; height: 2.6rem; border: 3px solid var(--line); }
