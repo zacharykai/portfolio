@@ -1,7 +1,17 @@
 # Folders
 .vscode/
-assets/
+assets/*
+!assets/files/
+assets/files/*
+!assets/files/scripts/
+assets/files/scripts/vendor/
+assets/files/scripts/composer.lock
 tools/
 
 # Files
 *.php
+!assets/files/scripts/*.php
+deploy-manifest.txt
+
+# Secrets
+.env
